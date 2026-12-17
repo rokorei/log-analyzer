@@ -26,3 +26,7 @@ logs2 = [
     "Liam login success"
 ]
 analyze(logs2)
+
+file = open("logs.txt")
+logs = file.readlines()
+analyze(logs)
