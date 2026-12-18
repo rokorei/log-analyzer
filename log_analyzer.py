@@ -2,6 +2,7 @@ def analyze(logs):
     failed = 0
     success = 0
     failed_users = {}
+    failed_ips = {}
     for log in logs:
         if "failed" in log:
             failed = failed + 1
@@ -10,12 +11,18 @@ def analyze(logs):
                 failed_users[name] = failed_users[name] + 1
             else:
                 failed_users[name] = 1
+            ip = log.split()[3]
+            if ip in failed_ips:
+                    failed_ips[ip] = failed_ips[ip] + 1
+            else:
+                failed_ips[ip] = 1
             print(log.strip())
         else:
             success = success + 1
     print("Failed:", failed)
     print("Success:", success)
     print(failed_users)
+    print(failed_ips)
     for name in failed_users:
         if failed_users[name] >= 3:
             print("ALERT:", name, "failed", failed_users[name], "times")
