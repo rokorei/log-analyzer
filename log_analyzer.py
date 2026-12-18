@@ -23,6 +23,9 @@ def analyze(logs):
     print("Success:", success)
     print(failed_users)
     print(failed_ips)
+    for ip in failed_ips:
+        if failed_ips[ip] >= 3:
+            print("ALERT:IP", ip, "failed", failed_ips[ip], "times")
     for name in failed_users:
         if failed_users[name] >= 3:
             print("ALERT:", name, "failed", failed_users[name], "times")
