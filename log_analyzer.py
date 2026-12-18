@@ -4,6 +4,7 @@ def analyze(logs):
     for log in logs:
         if "failed" in log:
             failed = failed + 1
+            print(log.strip())
         else:
             success = success + 1
     print("Failed:", failed)
