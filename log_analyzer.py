@@ -1,14 +1,24 @@
 def analyze(logs):
     failed = 0
     success = 0
+    failed_users = {}
     for log in logs:
         if "failed" in log:
             failed = failed + 1
+            name = log.split()[0]
+            if name in failed_users:
+                failed_users[name] = failed_users[name] + 1
+            else:
+                failed_users[name] = 1
             print(log.strip())
         else:
             success = success + 1
     print("Failed:", failed)
     print("Success:", success)
+    print(failed_users)
+    for name in failed_users:
+        if failed_users[name] >= 3:
+            print("ALERT:", name, "failed", failed_users[name], "times")
     if failed > 2:
         print("ALERT: too many failed logins!")
     else:
