@@ -12,20 +12,7 @@ def analyze(logs):
         print("ALERT: too many failed logins!")
     else:
         print("All good - no attack")
-logs1 = [
-    "Alex login failed",
-    "Emma login success",
-    "Liam login failed",
-    "Alex login failed",
-    "Emma login failed"
-]
-analyze(logs1)
-logs2 = [
-    "Alex login success",
-    "Emma login failed",
-    "Liam login success"
-]
-analyze(logs2)
+
 
 file = open("logs.txt")
 logs = file.readlines()
