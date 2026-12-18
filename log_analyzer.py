@@ -33,6 +33,11 @@ def analyze(logs):
         print("ALERT: too many failed logins!")
     else:
         print("All good - no attack")
+        with open("report.txt", "w") as report:
+            report.write(f"Failed: {failed}\n")
+            report.write(f"Success: {success}\n")
+            report.write(f"Failed users: {failed_users}\n")
+            report.write(f"Failed IPs: {failed_ips}\n")
 
 
 file = open("logs.txt")
