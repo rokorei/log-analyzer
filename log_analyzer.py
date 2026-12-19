@@ -5,6 +5,8 @@ def analyze(logs):
     failed_users = {}
     failed_ips = {}
     for log in logs:
+        if log.strip() == "":
+            continue
         if "failed" in log:
             failed = failed + 1
             name = log.split()[0]
@@ -51,3 +53,4 @@ def analyze(logs):
 file = open("logs.txt")
 logs = file.readlines()
 analyze(logs)
+
