@@ -2,6 +2,7 @@ def analyze(logs):
     from datetime import datetime
     failed = 0
     success = 0
+    unknown = 0
     failed_users = {}
     failed_ips = {}
     for log in logs:
@@ -22,8 +23,11 @@ def analyze(logs):
             print(log.strip())
         elif "success" in log:
             success = success + 1
+        else:
+            unknown = unknown + 1
     print("Failed:", failed)
     print("Success:", success)
+    print("Unknown:", unknown)
     print(failed_users)
     print(failed_ips)
     for ip in failed_ips:
