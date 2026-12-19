@@ -44,6 +44,7 @@ def analyze(logs):
         report.write(f"Time: {datetime.now()}\n")
         report.write(f"Failed: {failed}\n")
         report.write(f"Success: {success}\n")
+        report.write(f"Unknown: {unknown}\n")
         report.write(f"Failed users: {failed_users}\n")
         report.write(f"Failed IPs: {failed_ips}\n")
         for name in failed_users:
