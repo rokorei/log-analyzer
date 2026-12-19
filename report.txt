@@ -1,0 +1,5 @@
+Time: 2026-12-19 23:27:18.213881
+Failed: 4
+Success: 2
+Failed users: {'Alex': 3, 'Liam': 1}
+Failed IPs: {'192.168.1.10': 3, '192.168.1.30': 1}
