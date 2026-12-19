@@ -40,6 +40,12 @@ def analyze(logs):
         report.write(f"Success: {success}\n")
         report.write(f"Failed users: {failed_users}\n")
         report.write(f"Failed IPs: {failed_ips}\n")
+        for name in failed_users:
+            if failed_users[name] >= 3:
+                report.write(f"ALERT: {name} failed {failed_users[name]} times\n")
+        for ip in failed_ips:
+            if failed_ips[ip] >= 3:
+                report.write(f"ALERT: IP {ip} failed {failed_ips[ip]} times\n")
 
 
 file = open("logs.txt")
