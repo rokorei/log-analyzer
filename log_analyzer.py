@@ -30,11 +30,16 @@ def analyze(logs):
         success_rate = success / total * 100
     else:
         success_rate = 0
+    if failed_users:
+            most_failed = max(failed_users, key=failed_users.get)
+    else:
+            most_failed = "none"
     print("Failed:", failed)
     print("Success:", success)
     print("Unknown:", unknown)
     print("Total:", total)
     print(f"Success rate: {success_rate:.1f}%")
+    print("Most failed user:", most_failed)
     print(failed_users)
     print(failed_ips)
     for ip in failed_ips:
@@ -54,6 +59,7 @@ def analyze(logs):
         report.write(f"Unknown: {unknown}\n")
         report.write(f"Total: {total}\n")
         report.write(f"Success rate: {success_rate:.1f}%\n")
+        report.write(f"Most failed user: {most_failed}\n")
         report.write(f"Failed users: {failed_users}\n")
         report.write(f"Failed IPs: {failed_ips}\n")
         for name in failed_users:
