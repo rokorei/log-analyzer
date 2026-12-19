@@ -20,7 +20,7 @@ def analyze(logs):
             else:
                 failed_ips[ip] = 1
             print(log.strip())
-        else:
+        elif "success" in log:
             success = success + 1
     print("Failed:", failed)
     print("Success:", success)
